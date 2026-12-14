@@ -49,6 +49,7 @@ All mods are client only: nothing changes on the server, other players see no di
 1. Close the game.
 2. Download this repository (**Code → Download ZIP**) and unpack it anywhere.
 3. Run `SC-Mod-Manager.exe`. It finds the game in your Steam libraries; if not, press **Browse** and choose the game folder.
+   The language (Русский / English) is chosen in the top right corner and remembered.
 4. Tick the mods you want, pick the colours, press **Apply**. Start the game as usual.
 
 - **All stock** removes every mod. Steam **Verify integrity of game files** also restores everything.
@@ -118,6 +119,7 @@ Not affiliated with Gaijin Entertainment or Targem Games. Use at your own risk. 
 1. Закройте игру.
 2. Скачайте репозиторий (**Code → Download ZIP**) и распакуйте куда угодно.
 3. Запустите `SC-Mod-Manager.exe`. Он сам найдёт игру в библиотеках Steam; если нет, нажмите **Обзор** и выберите папку игры.
+   Язык (Русский / English) выбирается в правом верхнем углу и запоминается.
 4. Отметьте нужные моды, выберите цвета, нажмите **Применить**. Запускайте игру как обычно.
 
 - **Всё в сток** снимает все моды. **Проверка целостности файлов** в Steam тоже всё вернёт.

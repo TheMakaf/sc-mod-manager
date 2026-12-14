@@ -227,14 +227,15 @@ end"),
         const string StockSha = "3B017338E334EC1F3F4C21F53BA7E34A444D8B5B528299781650BAB54B3FD938";
         static readonly Encoding Latin1 = Encoding.GetEncoding(28591);
 
-        TextBox pathBox = new TextBox();
-        Label status = new Label();
-        CheckBox healBox = new CheckBox();
-        CheckBox scanBox = new CheckBox();
+        TextBox pathBox;
+        Label status;
+        CheckBox healBox, scanBox;
         ComboBox[] scanCombo = new ComboBox[4];
-        Button applyBtn = new Button(), stockBtn = new Button(), defBtn = new Button();
+        Button applyBtn, stockBtn, defBtn;
         List<ColourItem> colours = new List<ColourItem>();
         string exePath;
+
+        static string LangFile { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"SC-Mod-Manager\lang.txt"); } }
 
         public MainForm()
         {
@@ -245,13 +246,48 @@ end"),
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(560, 470);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+            try { if (File.Exists(LangFile)) Txt.Ru = File.ReadAllText(LangFile).Trim() == "ru"; } catch { }
 
             for (int r = 2; r >= 0; r--) for (int g = 2; g >= 0; g--) for (int b = 2; b >= 0; b--) colours.Add(new ColourItem(r, g, b));
+            BuildUi(FindGame() ?? "");
+        }
+
+        // language switch: rebuild the window, keep what the user has chosen but not applied yet
+        void SwitchLanguage(bool ru)
+        {
+            if (ru == Txt.Ru) return;
+            string path = pathBox.Text;
+            bool heal = healBox.Checked, scan = scanBox.Checked;
+            var sel = new object[4];
+            for (int g = 0; g < 4; g++) sel[g] = scanCombo[g].SelectedItem;
+            Txt.Ru = ru;
+            try { Directory.CreateDirectory(Path.GetDirectoryName(LangFile)); File.WriteAllText(LangFile, ru ? "ru" : "en"); } catch { }
+            SuspendLayout();
+            Controls.Clear();
+            BuildUi(path);
+            if (exePath != null)
+            {
+                healBox.Checked = heal; scanBox.Checked = scan;
+                for (int g = 0; g < 4; g++) { scanCombo[g].SelectedItem = sel[g]; scanCombo[g].Enabled = scan; }
+                defBtn.Enabled = scan;
+            }
+            ResumeLayout();
+        }
+
+        void BuildUi(string path)
+        {
+            pathBox = new TextBox(); status = new Label(); healBox = new CheckBox(); scanBox = new CheckBox();
+            applyBtn = new Button(); stockBtn = new Button(); defBtn = new Button();
 
             var gl = new Label { Text = Txt.T("Папка игры:", "Game folder:"), Location = new Point(12, 15), AutoSize = true };
-            pathBox.SetBounds(100, 12, 360, 23);
+            pathBox.SetBounds(100, 12, 282, 23);
             var browse = new Button { Text = Txt.T("Обзор…", "Browse…") };
-            browse.SetBounds(468, 11, 80, 25);
+            browse.SetBounds(388, 11, 80, 25);
+            var lang = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+            lang.SetBounds(476, 12, 72, 23);
+            lang.Items.AddRange(new object[] { "Русский", "English" });
+            lang.SelectedIndex = Txt.Ru ? 0 : 1;
+            lang.SelectedIndexChanged += delegate { bool ru = lang.SelectedIndex == 0; BeginInvoke((Action)(() => SwitchLanguage(ru))); };
             browse.Click += delegate
             {
                 using (var d = new FolderBrowserDialog())
@@ -303,10 +339,10 @@ end"),
             var site = new LinkLabel { Text = "Star Conflict Europe (Unofficial Server)", AutoSize = true, Location = new Point(12, 429) };
             site.LinkClicked += delegate { Process.Start("https://star-conflict-eu-server.mak17.workers.dev"); };
 
-            Controls.AddRange(new Control[] { gl, pathBox, browse, status, healGroup, scanGroup, applyBtn, stockBtn, site });
+            Controls.AddRange(new Control[] { gl, pathBox, browse, lang, status, healGroup, scanGroup, applyBtn, stockBtn, site });
             pathBox.Leave += delegate { Reload(); };
 
-            pathBox.Text = FindGame() ?? "";
+            pathBox.Text = path;
             Reload();
         }
 
