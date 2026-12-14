@@ -24,8 +24,8 @@ Violet asteroids are easy to mistake for caches.
 
 - Pick a colour for each of the four groups: asteroids, enemies, crates and loot, rare caches.
 - Mod default: **asteroids green**, the rest as in stock.
-- 27 colours (each channel 0, 0.5 or 1). The ring glows on top of the picture, so black is not possible:
-  "none" hides that group from the ring.
+- 26 colours (each channel 0, 0.5 or 1). The ring glows on top of the picture, so there is no black
+  and a group cannot be hidden from the ring.
 - Changes only `win64\game.exe` (12 bytes in the ring update function).
 
 ### Heal numbers
@@ -100,8 +100,8 @@ Not affiliated with Gaijin Entertainment or Targem Games. Use at your own risk. 
 
 - Свой цвет для каждой из четырёх групп: астероиды, враги, ящики и лут, редкие тайники.
 - По умолчанию в моде **астероиды зелёные**, остальное как в стоке.
-- 27 цветов (каждый канал 0, 0.5 или 1). Кольцо светится поверх картинки, поэтому чёрный невозможен:
-  «нет» убирает группу с кольца.
+- 26 цветов (каждый канал 0, 0.5 или 1). Кольцо светится поверх картинки, поэтому чёрного нет
+  и убрать группу с кольца нельзя.
 - Меняется только `win64\game.exe` (12 байт в функции обновления кольца).
 
 #### Цифры отхила

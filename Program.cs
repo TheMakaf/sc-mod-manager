@@ -126,7 +126,7 @@ end"),
     // Function 0x14046c550 stores the colour of each object group on the stack with `movss [rax+disp8], xmmN`
     // (f3 0f 11 MM dd). At those stores xmm0 = 1.0, xmm1 = 0.5, xmm2 = 0.0, so the ModRM byte MM picks the
     // channel value: 0x40 -> 1.0, 0x48 -> 0.5, 0x50 -> 0.0. The colour of an object is added to the ring base
-    // colour (0.15 / 0.25 / 0.15) and the ring glows additively, so 0 / 0 / 0 is invisible, never black.
+    // colour (0.15 / 0.25 / 0.15) and the ring glows additively: 0 / 0 / 0 just shows the base glow, so it is not offered.
     static class Scanner
     {
         public static readonly string[] GroupsRu = { "Астероиды", "Враги", "Ящики и лут", "Тайники (редкие)" };
@@ -177,7 +177,7 @@ end"),
         }
     }
 
-    // 27 colours: each channel 0 / 0.5 / 1
+    // 26 colours: each channel 0 / 0.5 / 1, without 0 / 0 / 0
     class ColourItem
     {
         public int R, G, B;
@@ -200,7 +200,6 @@ end"),
                 string n = null;
                 switch (Key)
                 {
-                    case 0: n = Txt.T("нет (не видно на кольце)", "none (not shown on the ring)"); break;
                     case 26: n = Txt.T("белый", "white"); break;
                     case 13: n = Txt.T("серый", "grey"); break;
                     case 18: n = Txt.T("красный", "red"); break;
@@ -248,7 +247,7 @@ end"),
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             try { if (File.Exists(LangFile)) Txt.Ru = File.ReadAllText(LangFile).Trim() == "ru"; } catch { }
 
-            for (int r = 2; r >= 0; r--) for (int g = 2; g >= 0; g--) for (int b = 2; b >= 0; b--) colours.Add(new ColourItem(r, g, b));
+            for (int r = 2; r >= 0; r--) for (int g = 2; g >= 0; g--) for (int b = 2; b >= 0; b--) if (r + g + b > 0) colours.Add(new ColourItem(r, g, b));
             BuildUi(FindGame() ?? "");
         }
 
@@ -326,7 +325,7 @@ end"),
             defBtn.Text = Txt.T("Цвета мода по умолчанию", "Mod default colours");
             defBtn.SetBounds(160, 192, 200, 27);
             defBtn.Click += delegate { SetCombos(Scanner.ModDefault); };
-            var scanNote = new Label { Text = Txt.T("Цвет складывается со свечением кольца, поэтому чёрный невозможен: «нет» убирает отметку.", "The colour adds to the ring glow, so black is impossible: \"none\" hides the mark."), ForeColor = SystemColors.GrayText };
+            var scanNote = new Label { Text = Txt.T("Цвет складывается со свечением кольца, поэтому чёрного нет и убрать отметку нельзя.", "The colour adds to the ring glow, so there is no black and a mark cannot be hidden."), ForeColor = SystemColors.GrayText };
             scanNote.SetBounds(12, 224, 516, 36);
             scanGroup.Controls.Add(defBtn); scanGroup.Controls.Add(scanNote);
 
@@ -363,8 +362,16 @@ end"),
         void SetCombos(int[,] v)
         {
             for (int g = 0; g < 4; g++)
-                foreach (ColourItem c in scanCombo[g].Items)
-                    if (c.R == v[g, 0] && c.G == v[g, 1] && c.B == v[g, 2]) { scanCombo[g].SelectedItem = c; break; }
+            {
+                scanCombo[g].SelectedItem = null;
+                // a colour not in the list (0 / 0 / 0 from an older version) falls back to the mod default
+                for (int pass = 0; pass < 2 && scanCombo[g].SelectedItem == null; pass++)
+                {
+                    int[,] w = pass == 0 ? v : Scanner.ModDefault;
+                    foreach (ColourItem c in scanCombo[g].Items)
+                        if (c.R == w[g, 0] && c.G == w[g, 1] && c.B == w[g, 2]) { scanCombo[g].SelectedItem = c; break; }
+                }
+            }
         }
 
         static string Sha(byte[] b)
