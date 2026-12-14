@@ -3,7 +3,7 @@
 One small window for client-side Star Conflict mods: turn each mod on or off, pick colours, put everything back to stock.
 Made for the **Star Conflict Europe (Unofficial Server)** community.
 
-![Space scanner ring with custom colours](preview.png)
+![SC Mod Manager window](window.png)
 
 - Website: https://star-conflict-eu-server.mak17.workers.dev
 - Discord: https://discord.gg/83YkbJbwxx
@@ -20,6 +20,8 @@ The space scanner (key **X**) draws a ring around your ship with a mark for each
 Stock colours: asteroids violet, enemies red, crates and loot green, the nearest rare cache blue.
 Violet asteroids are easy to mistake for caches.
 
+![Space scanner ring with custom colours](preview-scanner.png)
+
 - Pick a colour for each of the four groups: asteroids, enemies, crates and loot, rare caches.
 - Mod default: **asteroids green**, the rest as in stock.
 - 27 colours (each channel 0, 0.5 or 1). The ring glows on top of the picture, so black is not possible:
@@ -30,6 +32,8 @@ Violet asteroids are easy to mistake for caches.
 
 Green floating `+N` over allies when **you** heal them, like the damage numbers over enemies
 (ticks within 0.5 s are summed). Heals you receive still show in the incoming states panel.
+![Green heal numbers over an ally](preview-heal.png)
+
 Same mod as [sc-heal-numbers](https://github.com/TheMakaf/sc-heal-numbers): installs made with its script are recognised.
 
 - Changes 3 places in `win64\game.exe` and adds a marked block to 3 UI Lua files:
@@ -90,6 +94,8 @@ Not affiliated with Gaijin Entertainment or Targem Games. Use at your own risk. 
 Стоковые цвета: астероиды фиолетовые, враги красные, ящики и лут зелёные, ближайший редкий тайник синий.
 Фиолетовые астероиды легко принять за тайник.
 
+![Кольцо сканера со своими цветами](preview-scanner.png)
+
 - Свой цвет для каждой из четырёх групп: астероиды, враги, ящики и лут, редкие тайники.
 - По умолчанию в моде **астероиды зелёные**, остальное как в стоке.
 - 27 цветов (каждый канал 0, 0.5 или 1). Кольцо светится поверх картинки, поэтому чёрный невозможен:
@@ -100,6 +106,8 @@ Not affiliated with Gaijin Entertainment or Targem Games. Use at your own risk. 
 
 Зелёные всплывающие `+N` над союзниками, когда **вы** их лечите, как цифры урона над врагами
 (тики за 0,5 с складываются). Полученный вами хил, как и раньше, показывается во входящих эффектах.
+![Зелёные цифры отхила над союзником](preview-heal.png)
+
 Тот же мод, что [sc-heal-numbers](https://github.com/TheMakaf/sc-heal-numbers): установка его скриптом распознаётся.
 
 - Меняет 3 места в `win64\game.exe` и добавляет помеченный блок в 3 Lua-файла интерфейса:

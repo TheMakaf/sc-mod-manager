@@ -244,7 +244,7 @@ end"),
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(560, 470);
+            ClientSize = new Size(560, 488);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             try { if (File.Exists(LangFile)) Txt.Ru = File.ReadAllText(LangFile).Trim() == "ru"; } catch { }
 
@@ -307,7 +307,7 @@ end"),
             healGroup.Controls.Add(healBox); healGroup.Controls.Add(healNote);
 
             var scanGroup = new GroupBox { Text = Txt.T("Кольцо пространственного сканера (клавиша X)", "Space scanner ring (key X)") };
-            scanGroup.SetBounds(12, 158, 536, 250);
+            scanGroup.SetBounds(12, 158, 536, 268);
             scanBox.Text = Txt.T("Свои цвета отметок на кольце", "Custom mark colours on the ring");
             scanBox.SetBounds(12, 22, 300, 22);
             scanBox.CheckedChanged += delegate { foreach (var c in scanCombo) c.Enabled = scanBox.Checked; defBtn.Enabled = scanBox.Checked; };
@@ -327,16 +327,16 @@ end"),
             defBtn.SetBounds(160, 192, 200, 27);
             defBtn.Click += delegate { SetCombos(Scanner.ModDefault); };
             var scanNote = new Label { Text = Txt.T("Цвет складывается со свечением кольца, поэтому чёрный невозможен: «нет» убирает отметку.", "The colour adds to the ring glow, so black is impossible: \"none\" hides the mark."), ForeColor = SystemColors.GrayText };
-            scanNote.SetBounds(12, 224, 516, 18);
+            scanNote.SetBounds(12, 224, 516, 36);
             scanGroup.Controls.Add(defBtn); scanGroup.Controls.Add(scanNote);
 
             applyBtn.Text = Txt.T("Применить", "Apply");
-            applyBtn.SetBounds(332, 420, 104, 32);
+            applyBtn.SetBounds(332, 438, 104, 32);
             applyBtn.Click += delegate { Apply(false); };
             stockBtn.Text = Txt.T("Всё в сток", "All stock");
-            stockBtn.SetBounds(444, 420, 104, 32);
+            stockBtn.SetBounds(444, 438, 104, 32);
             stockBtn.Click += delegate { Apply(true); };
-            var site = new LinkLabel { Text = "Star Conflict Europe (Unofficial Server)", AutoSize = true, Location = new Point(12, 429) };
+            var site = new LinkLabel { Text = "Star Conflict Europe (Unofficial Server)", AutoSize = true, Location = new Point(12, 447) };
             site.LinkClicked += delegate { Process.Start("https://star-conflict-eu-server.mak17.workers.dev"); };
 
             Controls.AddRange(new Control[] { gl, pathBox, browse, lang, status, healGroup, scanGroup, applyBtn, stockBtn, site });
