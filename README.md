@@ -3,7 +3,7 @@
 One small window for client-side Star Conflict mods: turn each mod on or off, pick colours, put everything back to stock.
 Made for the **Star Conflict Europe (Unofficial Server)** community.
 
-![SC Mod Manager window](window.png)
+![SC Mod Manager window](window-en.png)
 
 - Website: https://star-conflict-eu-server.mak17.workers.dev
 - Discord: https://discord.gg/83YkbJbwxx
@@ -80,6 +80,8 @@ Not affiliated with Gaijin Entertainment or Targem Games. Use at your own risk. 
 
 Одно небольшое окно для клиентских модов Star Conflict: включайте и выключайте моды, выбирайте цвета, возвращайте всё в сток.
 Сделано для сообщества **Star Conflict Europe (Unofficial Server)**.
+
+![Окно SC Mod Manager](window-ru.png)
 
 - Сайт: https://star-conflict-eu-server.mak17.workers.dev
 - Discord: https://discord.gg/83YkbJbwxx
