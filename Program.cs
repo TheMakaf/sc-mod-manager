@@ -309,7 +309,13 @@ end"),
             scanGroup.SetBounds(12, 158, 536, 268);
             scanBox.Text = Txt.T("Свои цвета отметок на кольце", "Custom mark colours on the ring");
             scanBox.SetBounds(12, 22, 300, 22);
-            scanBox.CheckedChanged += delegate { foreach (var c in scanCombo) c.Enabled = scanBox.Checked; defBtn.Enabled = scanBox.Checked; };
+            scanBox.CheckedChanged += delegate
+            {
+                foreach (var c in scanCombo) c.Enabled = scanBox.Checked;
+                defBtn.Enabled = scanBox.Checked;
+                // ticked by the user while the lists show stock: offer the mod default
+                if (scanBox.Checked && !loading && CombosAreStock()) SetCombos(Scanner.ModDefault);
+            };
             scanGroup.Controls.Add(scanBox);
             for (int g = 0; g < 4; g++)
             {
@@ -357,6 +363,18 @@ end"),
             if (c.R == Scanner.Stock[group, 0] && c.G == Scanner.Stock[group, 1] && c.B == Scanner.Stock[group, 2]) t += Txt.T("  — сток", "  — stock");
             TextRenderer.DrawText(e.Graphics, t, e.Font, new Point(e.Bounds.X + 44, e.Bounds.Y + 2), e.ForeColor);
             e.DrawFocusRectangle();
+        }
+
+        bool loading;
+
+        bool CombosAreStock()
+        {
+            for (int g = 0; g < 4; g++)
+            {
+                var c = scanCombo[g].SelectedItem as ColourItem;
+                if (c == null || c.R != Scanner.Stock[g, 0] || c.G != Scanner.Stock[g, 1] || c.B != Scanner.Stock[g, 2]) return false;
+            }
+            return true;
         }
 
         void SetCombos(int[,] v)
@@ -416,9 +434,11 @@ end"),
                     exePath = exe;
                     healBox.Checked = Heal.IsOn(b) && HealLuaPresent(g);
                     bool custom = !Scanner.IsStock(b);
+                    loading = true;
                     scanBox.Checked = custom;
+                    loading = false;
                     var v = new int[4, 3];
-                    for (int i = 0; i < 4; i++) for (int c = 0; c < 3; c++) v[i, c] = custom ? Scanner.Read(b, i, c) : Scanner.ModDefault[i, c];
+                    for (int i = 0; i < 4; i++) for (int c = 0; c < 3; c++) v[i, c] = Scanner.Read(b, i, c);
                     SetCombos(v);
                     SetStatus(Txt.T("game.exe 1.99.0.167303: подходит.", "game.exe 1.99.0.167303: supported."), true);
                 }
